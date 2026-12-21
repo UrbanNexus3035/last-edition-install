@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Edition - The news that stays when the grid goes down | Urban Nexus Off-Grid</title>
+<meta name="description" content="Last Edition is a free project from Urban Nexus Off-Grid: a pocket device that saves the latest news, weather and alerts so you can still read them when the power or the internet goes down. Install it in one click.">
+<meta property="og:title" content="Last Edition by Urban Nexus Off-Grid">
+<meta property="og:description" content="The news that stays when the grid goes down. Free to build, install in one click.">
+<meta property="og:image" content="https://lastedition.urbannexusoffgrid.com/img/boot.png">
+<link rel="icon" href="img/favicon.png">
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+:root { --o:#ff8c00; --g:#5f5; --bg:#0b0b0b; --card:#141414; --line:#262626; --txt:#e8e8e8; --mut:#9a9a9a; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--txt); font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; line-height:1.55; }
+a { color:var(--o); }
+.wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+header.top { border-bottom:1px solid var(--line); }
+header.top .wrap { display:flex; align-items:center; justify-content:space-between; height:62px; }
+.brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff; font-weight:800; letter-spacing:1px; font-size:14px; }
+.brand img { width:34px; height:34px; }
+.brand span { color:var(--o); }
+nav a { color:var(--mut); text-decoration:none; margin-left:18px; font-size:14px; }
+nav a:hover { color:#fff; }
+.kicker { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; letter-spacing:2px; color:var(--o); text-transform:uppercase; }
+h1 { font-size:clamp(44px,8vw,80px); line-height:1; margin:10px 0 8px; letter-spacing:-1px; }
+h1 b { color:var(--o); }
+h2 { font-size:clamp(28px,4.5vw,40px); line-height:1.1; margin:6px 0 14px; }
+h2 b { color:var(--o); }
+.lead { font-size:clamp(17px,2.2vw,21px); color:#cfcfcf; max-width:620px; }
+.hero { padding:56px 0 40px; display:grid; grid-template-columns:1.2fr 1fr; gap:30px; align-items:center; }
+.hero .shots { display:flex; gap:14px; justify-content:center; }
+.dev { width:170px; border-radius:20px; border:8px solid #000; box-shadow:0 0 0 2px #222, 0 18px 40px rgba(0,0,0,.6); display:block; }
+.dev.tilt1 { transform:rotate(-4deg); } .dev.tilt2 { transform:rotate(4deg) translateY(26px); }
+.btn { display:inline-block; background:var(--o); color:#000; font-weight:800; text-decoration:none; padding:15px 26px; border-radius:12px; font-size:17px; border:0; cursor:pointer; }
+.btn.sec { background:#262626; color:#fff; }
+.btns { display:flex; gap:12px; flex-wrap:wrap; margin-top:22px; }
+.badges { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+.badge { border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:13px; color:var(--mut); }
+section { padding:56px 0; border-top:1px solid var(--line); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:18px; }
+.feat { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; display:flex; gap:16px; align-items:flex-start; }
+.feat img { width:96px; border-radius:12px; border:5px solid #000; flex-shrink:0; }
+.feat h3 { margin:2px 0 6px; font-size:19px; }
+.feat h3 span { color:var(--o); font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; margin-right:8px; }
+.feat p { margin:0; color:#c8c8c8; font-size:15px; }
+.steps { counter-reset:s; list-style:none; padding:0; margin:0; }
+.steps li { counter-increment:s; position:relative; padding:0 0 18px 54px; }
+.steps li::before { content:counter(s); position:absolute; left:0; top:-2px; width:38px; height:38px; border-radius:50%; background:var(--o); color:#000; font-weight:900; text-align:center; line-height:38px; font-size:18px; }
+.steps b { color:#fff; }
+.need { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; margin:18px 0 26px; }
+.need div { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; font-size:15px; color:#cfcfcf; }
+.need b { display:block; color:#fff; font-size:16px; margin-bottom:3px; }
+.installbox { background:linear-gradient(180deg,#1a1208,#141414); border:2px solid var(--o); border-radius:18px; padding:26px; margin:10px 0 22px; text-align:center; }
+.installbox .ver { color:var(--mut); font-size:14px; margin-top:12px; }
+esp-web-install-button button[slot="activate"] { background:var(--o); color:#000; font-weight:900; font-size:20px; padding:18px 40px; border:0; border-radius:14px; cursor:pointer; }
+esp-web-install-button:not(:defined) [slot="unsupported"], esp-web-install-button:not(:defined) [slot="not-allowed"] { display:none; }
+.warnbox { background:#2a1010; border:1px solid #6b1d1d; border-radius:12px; padding:14px 16px; color:#ffb4b4; font-size:15px; }
+.tip { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--o); border-radius:10px; padding:12px 16px; color:#cfcfcf; font-size:15px; margin-top:14px; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:start; }
+table { width:100%; border-collapse:collapse; font-size:15px; }
+td { border-bottom:1px solid var(--line); padding:10px 8px; vertical-align:top; }
+td:first-child { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; letter-spacing:1px; color:var(--o); text-transform:uppercase; width:34%; padding-top:13px; }
+.limits { border:1px dashed #3a3a3a; border-radius:14px; padding:18px 20px; color:#bdbdbd; font-size:15px; }
+.limits ul { margin:6px 0 0; padding-left:20px; }
+.limits li { margin-bottom:6px; }
+.ready { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:28px; display:flex; gap:24px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.ready h2 { margin:0 0 6px; }
+.ready p { margin:0; color:#c8c8c8; }
+footer { border-top:1px solid var(--line); padding:30px 0 50px; color:#777; font-size:13px; }
+footer .links { display:flex; gap:18px; flex-wrap:wrap; margin-bottom:12px; }
+footer .links a { color:#bbb; text-decoration:none; }
+.phoneshots { display:flex; gap:14px; justify-content:center; }
+.phoneshots img { width:190px; border-radius:18px; border:7px solid #000; box-shadow:0 0 0 2px #222; }
+@media (max-width:800px) {
+  .hero, .two { grid-template-columns:1fr; }
+  .hero .shots { margin-top:10px; }
+  .dev { width:140px; }
+  nav { display:none; }
+  .phoneshots img { width:140px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://urbannexusoffgrid.com"><img src="img/logo.png" alt="Urban Nexus Off-Grid logo">URBAN <span>NEXUS</span></a>
+  <nav><a href="#features">Features</a><a href="#install">Install</a><a href="#guide">Guide</a><a href="https://urbannexusoffgrid.com">Store</a></nav>
+</div></header>
+
+<div class="wrap hero">
+  <div>
+    <div class="kicker">Free project &middot; Urban Nexus Off-Grid</div>
+    <h1>LAST <b>EDITION</b></h1>
+    <p class="lead">The news that stays when the grid goes down. While your Wi-Fi works, it saves the latest news, your local weather and alerts. When the power or the internet is gone, you can still read them, on its screen or on any phone.</p>
+    <div class="btns">
+      <a class="btn" href="#install">Install it free</a>
+      <a class="btn sec" href="Last-Edition-User-Guide.pdf">Download the guide (PDF)</a>
+    </div>
+    <div class="badges"><span class="badge">No app</span><span class="badge">No account</span><span class="badge">Works offline</span><span class="badge">One-click install</span></div>
+  </div>
+  <div class="shots">
+    <img class="dev tilt1" src="img/news.png" alt="Last Edition news screen">
+    <img class="dev tilt2" src="img/weather.png" alt="Last Edition weather screen">
+  </div>
+</div>
+
+<section id="features"><div class="wrap">
+  <div class="kicker">01 / What it does</div>
+  <h2>Everything you need <b>when the lights go out</b></h2>
+  <div class="grid">
+    <div class="feat"><img src="img/list.png" alt=""><div><h3><span>01</span>News</h3><p>Up to 5 news sources you choose. It saves a new edition every 30 minutes. Tap a source, swipe the headlines, read the story. Bigger text with A+.</p></div></div>
+    <div class="feat"><img src="img/weather.png" alt=""><div><h3><span>02</span>Weather &amp; alerts</h3><p>Your forecast and active alerts from the National Weather Service, for your ZIP code. A red box warns you of storms, floods and more.</p></div></div>
+    <div class="feat"><img src="img/phone.png" alt=""><div><h3><span>03</span>Phone</h3><p>It turns on its own Wi-Fi so the whole family can read the full saved stories on their phones. No internet, no app.</p></div></div>
+    <div class="feat"><img src="img/clock.png" alt=""><div><h3><span>04</span>Clock</h3><p>Your local time from your ZIP code, plus Zulu (UTC) for radio and alerts.</p></div></div>
+    <div class="feat"><img src="img/blackout.png" alt=""><div><h3><span>05</span>Blackout</h3><p>Counts the Wi-Fi networks around you. If most of them go dark, the whole area lost power, not just you.</p></div></div>
+    <div class="feat"><img src="img/alarm.png" alt=""><div><h3><span>06</span>Sentry</h3><p>Put it on a door or a bag and arm it. If someone moves it, the screen flashes red and tells you when.</p></div></div>
+    <div class="feat"><img src="img/light.png" alt=""><div><h3><span>07</span>Light</h3><p>Red light for night vision, white light, and SOS in Morse code.</p></div></div>
+    <div class="feat"><img src="img/power.png" alt=""><div><h3><span>08</span>Power</h3><p>The screen sleeps by itself and you can turn it off to save battery. The saved edition stays.</p></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap two">
+  <div>
+    <div class="kicker">02 / Read it on any phone</div>
+    <h2>The whole family <b>reads the news</b></h2>
+    <p style="color:#cfcfcf">Tap <b>PHONE &rarr; TURN ON</b>. Everyone joins the Wi-Fi <b>LAST-EDITION-NEWS</b>, and a page opens with the full stories and the weather. Up to 4 phones, read only, and it turns off by itself when nobody uses it.</p>
+  </div>
+  <div class="phoneshots"><img src="img/phone_list.png" alt="Headlines on a phone"><img src="img/phone_story.png" alt="Full story on a phone"></div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <div class="kicker">03 / Get it free</div>
+  <h2>Build yours <b>in 10 minutes</b></h2>
+  <div class="need">
+    <div><b>The board</b>Waveshare ESP32-C6-Touch-LCD-1.47 (about $16). Get the version with pin headers if you want to add a battery. <a href="https://www.waveshare.com/esp32-c6-touch-lcd-1.47.htm" rel="noopener" target="_blank">See the board</a></div>
+    <div><b>A USB-C data cable</b>Some cheap cables only charge. Use one that carries data.</div>
+    <div><b>A computer</b>With Google Chrome or Microsoft Edge (Windows, Mac, Linux or ChromeOS).</div>
+    <div><b>Optional</b>A 3.7 V LiPo battery with protection, and a case. See the guide first.</div>
+  </div>
+
+  <div class="installbox">
+    <p style="margin:0 0 14px;font-size:17px">Plug the board into your computer, then click:</p>
+    <esp-web-install-button manifest="firmware/manifest.json">
+      <button slot="activate">INSTALL LAST EDITION</button>
+      <span slot="unsupported"><div class="warnbox">Your browser can't install it. Please open this page on a computer with <b>Google Chrome</b> or <b>Microsoft Edge</b>. (It does not work on iPhone, Safari or Firefox.)</div></span>
+      <span slot="not-allowed"><div class="warnbox">The page must be opened with https:// to install.</div></span>
+    </esp-web-install-button>
+    <div class="ver" id="ver">Firmware v0.8</div>
+  </div>
+
+  <ol class="steps">
+    <li>Click <b>INSTALL LAST EDITION</b>. A small window opens: choose the board (it usually says <i>USB JTAG/serial debug unit</i>) and click <b>Connect</b>.</li>
+    <li>Click <b>Install</b>. The first time, it asks if you want to erase the device: say <b>yes</b>. Wait about a minute and do not unplug it.</li>
+    <li>When it's done, the board restarts with the Urban Nexus logo and opens <b>SETUP</b>.</li>
+    <li>On your phone, join <b>LAST-EDITION-XXXX</b> with the password on the screen. A page opens: pick your home Wi-Fi, type your <b>ZIP code</b>, choose your news and tap <b>SAVE AND CONNECT</b>.</li>
+    <li>When it says <b style="color:#5f5">ALL SET!</b>, you're done. It saves your first edition in a minute.</li>
+  </ol>
+  <div class="tip"><b>The board doesn't show up?</b> Hold the <b>BOOT</b> button, tap <b>RST</b> (both are next to the USB-C port), let go of BOOT and click INSTALL again. Or try another cable.</div>
+  <div class="tip"><b>Updating later?</b> Come back and click INSTALL again. Say <b>no</b> to erasing and your settings and saved edition stay.</div>
+</div></section>
+
+<section id="guide"><div class="wrap two">
+  <div>
+    <div class="kicker">04 / User guide</div>
+    <h2>Every screen, <b>step by step</b></h2>
+    <p style="color:#cfcfcf">A 12-page PDF with pictures of every screen: setup, news, weather, phone reading, sentry, power, battery safety and troubleshooting.</p>
+    <div class="btns"><a class="btn" href="Last-Edition-User-Guide.pdf">Download the guide (PDF)</a></div>
+  </div>
+  <div>
+    <div class="kicker">Specs</div>
+    <table>
+      <tr><td>Board</td><td>Waveshare ESP32-C6-Touch-LCD-1.47</td></tr>
+      <tr><td>Screen</td><td>1.47" color touch screen</td></tr>
+      <tr><td>Radio</td><td>2.4 GHz Wi-Fi (home Wi-Fi + its own Wi-Fi for phones)</td></tr>
+      <tr><td>Sources</td><td>Your choice of news feeds; weather and alerts from weather.gov</td></tr>
+      <tr><td>Power</td><td>USB-C, power bank, solar charger or an optional LiPo battery</td></tr>
+      <tr><td>Privacy</td><td>No account, no cloud. Your settings stay on the device.</td></tr>
+      <tr><td>Firmware</td><td>Free, with free updates from this page</td></tr>
+    </table>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="limits">
+    <div class="kicker">Honest limits</div>
+    <ul>
+      <li>It needs internet to <b>download</b> a new edition. During an outage it shows the last one it saved.</li>
+      <li>Weather and alerts work only in the United States (National Weather Service). News works anywhere.</li>
+      <li>It is not an emergency alert radio. For life-safety alerts, keep a NOAA Weather Radio.</li>
+      <li>Sentry only flashes on its own screen; it doesn't send alerts to your phone.</li>
+      <li>The clock needs internet to set the time (the board has no clock battery).</li>
+      <li>The news belongs to each publisher. Last Edition only saves what their public feeds share.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="ready">
+    <div>
+      <div class="kicker">Don't want to build it?</div>
+      <h2>Want one <b>ready-made?</b></h2>
+      <p>Assembled, tested and in a case, ready to use out of the box.</p>
+    </div>
+    <a class="btn" href="https://urbannexusoffgrid.com">Check the store</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="links">
+    <a href="https://urbannexusoffgrid.com">Urban Nexus Off-Grid store</a>
+    <a href="https://linktr.ee/UrbanNexusOffGrid">Videos &amp; socials</a>
+    <a href="Last-Edition-User-Guide.pdf">User guide (PDF)</a>
+    <a href="THIRD-PARTY-NOTICES.md">Notices</a>
+  </div>
+  <div>Last Edition firmware &copy; Urban Nexus Off-Grid. Free for personal use. Weather data: National Weather Service. Waveshare, Chrome and Edge are trademarks of their owners; Last Edition is not affiliated with them. Installer: ESP Web Tools.</div>
+</div></footer>
+
+<script>
+fetch('firmware/manifest.json').then(function(r){return r.json();}).then(function(m){document.getElementById('ver').textContent='Firmware v'+m.version;}).catch(function(){});
+</script>
+</body>
+</html>

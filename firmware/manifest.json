@@ -1,0 +1,16 @@
+{
+  "name": "Last Edition by Urban Nexus Off-Grid",
+  "version": "0.8",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-C6",
+      "parts": [
+        {
+          "path": "last-edition-v0.8.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
