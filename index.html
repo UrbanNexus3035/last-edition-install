@@ -97,7 +97,7 @@ footer .links a { color:#bbb; text-decoration:none; }
     <p class="lead">The news that stays when the grid goes down. While your Wi-Fi works, it saves the latest news, your local weather and alerts. When the power or the internet is gone, you can still read them, on its screen or on any phone.</p>
     <div class="btns">
       <a class="btn" href="#install">Install it free</a>
-      <a class="btn sec" href="Last-Edition-User-Guide.pdf">Download the guide (PDF)</a>
+      <a class="btn sec" href="Last-Edition-User-Guide.pdf" data-goatcounter-click="guide-pdf">Download the guide (PDF)</a>
     </div>
     <div class="badges"><span class="badge">No app</span><span class="badge">No account</span><span class="badge">Works offline</span><span class="badge">One-click install</span></div>
   </div>
@@ -143,7 +143,7 @@ footer .links a { color:#bbb; text-decoration:none; }
 
   <div class="installbox">
     <p style="margin:0 0 14px;font-size:17px">Plug the board into your computer, then click:</p>
-    <esp-web-install-button manifest="firmware/manifest.json">
+    <esp-web-install-button manifest="firmware/manifest.json" data-goatcounter-click="install-click" data-goatcounter-title="INSTALL button">
       <button slot="activate">INSTALL LAST EDITION</button>
       <span slot="unsupported"><div class="warnbox">Your browser can't install it. Please open this page on a computer with <b>Google Chrome</b> or <b>Microsoft Edge</b>. (It does not work on iPhone, Safari or Firefox.)</div></span>
       <span slot="not-allowed"><div class="warnbox">The page must be opened with https:// to install.</div></span>
@@ -167,7 +167,7 @@ footer .links a { color:#bbb; text-decoration:none; }
     <div class="kicker">04 / User guide</div>
     <h2>Every screen, <b>step by step</b></h2>
     <p style="color:#cfcfcf">A 12-page PDF with pictures of every screen: setup, news, weather, phone reading, sentry, power, battery safety and troubleshooting.</p>
-    <div class="btns"><a class="btn" href="Last-Edition-User-Guide.pdf">Download the guide (PDF)</a></div>
+    <div class="btns"><a class="btn" href="Last-Edition-User-Guide.pdf" data-goatcounter-click="guide-pdf">Download the guide (PDF)</a></div>
   </div>
   <div>
     <div class="kicker">Specs</div>
@@ -204,7 +204,7 @@ footer .links a { color:#bbb; text-decoration:none; }
       <h2>Want one <b>ready-made?</b></h2>
       <p>Assembled, tested and in a case, ready to use out of the box.</p>
     </div>
-    <a class="btn" href="https://urbannexusoffgrid.com">Check the store</a>
+    <a class="btn" href="https://urbannexusoffgrid.com" data-goatcounter-click="store-click">Check the store</a>
   </div>
 </div></section>
 
@@ -212,16 +212,17 @@ footer .links a { color:#bbb; text-decoration:none; }
   <div class="links">
     <a href="https://urbannexusoffgrid.com">Urban Nexus Off-Grid store</a>
     <a href="https://linktr.ee/UrbanNexusOffGrid">Videos &amp; socials</a>
-    <a href="Last-Edition-User-Guide.pdf">User guide (PDF)</a>
+    <a href="Last-Edition-User-Guide.pdf" data-goatcounter-click="guide-pdf">User guide (PDF)</a>
     <a href="THIRD-PARTY-NOTICES.md">Notices</a>
   </div>
   <div style="color:#38f08a;font-weight:700;letter-spacing:1px;margin-bottom:8px">Built by The Operator &middot; Urban Nexus Off-Grid</div>
   <div style="margin-bottom:8px">Free to download and enjoy for personal use. Please don't resell it or share the file somewhere else; send people here instead. Want to use it in a product? Just ask.</div>
-  <div>&copy; 2026 Urban Nexus Off-Grid. Last Edition&trade; and Urban Nexus&trade;. Weather data: National Weather Service. Waveshare, Chrome and Edge are trademarks of their owners; Last Edition is not affiliated with them. Installer: ESP Web Tools.</div>
+  <div>&copy; 2026 Urban Nexus Off-Grid. Last Edition&trade; and Urban Nexus&trade;. Weather data: National Weather Service. Waveshare, Chrome and Edge are trademarks of their owners; Last Edition is not affiliated with them. Installer: ESP Web Tools. Visits are counted with GoatCounter: no cookies, no personal data.</div>
 </div></footer>
 
 <script>
 fetch('firmware/manifest.json').then(function(r){return r.json();}).then(function(m){document.getElementById('ver').textContent='Firmware v'+m.version;}).catch(function(){});
 </script>
+<script data-goatcounter="https://urbannexusoffgrid.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
